@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Discover Northern Pakistan</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-mountain"></i> NorthTour
+            </a>
+            
+            <button class="hamburger" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="destinations.html" class="active">Destinations</a></li>
+                <li><a href="plan-trip.html">Plan Trip</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="page-header-bg" style="background-image: url('images/hunza.jpg');"></div>
+        <div class="container reveal">
+            <h1>Our Destinations</h1>
+            <p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto;">Discover the hidden gems and popular hotspots of the North.</p>
+        </div>
+    </header>
+
+    <!-- Destinations Grid -->
+    <section class="destinations section">
+        <div class="container">
+            <div class="destinations-grid">
+                
+                <div class="destination-card reveal">
+                    <div class="card-img-wrapper">
+                        <img src="images/hunza.jpg" alt="Hunza">
+                    </div>
+                    <div class="card-content">
+                        <h3>Hunza Valley</h3>
+                        <p>Mountainous valley in the Gilgit-Baltistan region. Known for its stunning scenery and rich culture.</p>
+                        <a href="#" class="btn-explore" data-dest="hunza">Explore More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="destination-card reveal">
+                    <div class="card-img-wrapper">
+                        <img src="images/skardu.jpg" alt="Skardu">
+                    </div>
+                    <div class="card-content">
+                        <h3>Skardu</h3>
+                        <p>The gateway to the world's highest peaks, featuring crystal clear lakes and cold deserts.</p>
+                        <a href="#" class="btn-explore" data-dest="skardu">Explore More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="destination-card reveal">
+                    <div class="card-img-wrapper">
+                        <img src="images/swat.jpg" alt="Swat">
+                    </div>
+                    <div class="card-content">
+                        <h3>Swat Valley</h3>
+                        <p>Known as the Switzerland of the East, Swat features lush green forests and snow-capped mountains.</p>
+                        <a href="#" class="btn-explore" data-dest="swat">Explore More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="destination-card reveal">
+                    <div class="card-img-wrapper">
+                        <img src="images/fairy-meadows.jpg" alt="Fairy Meadows">
+                    </div>
+                    <div class="card-content">
+                        <h3>Fairy Meadows</h3>
+                        <p>A lush green plateau offering a breathtaking view of Nanga Parbat.</p>
+                        <a href="#" class="btn-explore" data-dest="fairy">Explore More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="destination-card reveal">
+                    <div class="card-img-wrapper">
+                        <img src="images/naran.jpg" alt="Naran Kaghan">
+                    </div>
+                    <div class="card-content">
+                        <h3>Naran Kaghan</h3>
+                        <p>Famous for the mythical Lake Saif-ul-Malook and rushing rivers perfect for trout fishing.</p>
+                        <a href="#" class="btn-explore" data-dest="swat">Explore More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="destination-card reveal">
+                    <div class="card-img-wrapper">
+                        <img src="images/deosai.jpg" alt="Deosai">
+                    </div>
+                    <div class="card-content">
+                        <h3>Deosai Plains</h3>
+                        <p>The second highest plateau in the world, known for its rich flora and fauna including brown bears.</p>
+                        <a href="#" class="btn-explore" data-dest="skardu">Explore More <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Popup for Destinations -->
+    <div class="modal-overlay" id="destination-modal">
+        <div class="modal-content">
+            <div class="modal-close"><i class="fa-solid fa-times"></i></div>
+            <div class="modal-header">
+                <img id="modal-img" src="" alt="Destination Image">
+            </div>
+            <div class="modal-body">
+                <h2 id="modal-title">Destination Title</h2>
+                <p id="modal-desc" style="color: var(--color-text-light); margin-bottom: 1.5rem;">Description goes here.</p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                    <div>
+                        <h4 style="margin-bottom: 0.5rem; color: var(--color-primary);"><i class="fa-solid fa-location-dot"></i> Best Places to Visit</h4>
+                        <ul id="modal-places" style="list-style-type: disc; margin-left: 1.5rem; color: var(--color-text-light);">
+                            <!-- Populated via JS -->
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 0.5rem; color: var(--color-primary);"><i class="fa-solid fa-calendar-days"></i> Best Time to Travel</h4>
+                        <p id="modal-time" style="color: var(--color-text-light);"></p>
+                        
+                        <div style="margin-top: 2rem;">
+                            <a href="plan-trip.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Plan Trip Here</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <i class="fa-solid fa-mountain"></i> NorthTour
+                    </a>
+                    <p>Your premier guide to experiencing the raw, untouched beauty of Northern Pakistan.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="plan-trip.html">Plan Trip</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <p><i class="fa-solid fa-envelope"></i> info@northtour.pk</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
